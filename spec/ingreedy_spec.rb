@@ -403,6 +403,11 @@ describe Ingreedy, "ingredient formatting" do
 end
 
 describe Ingreedy, "error handling" do
+  it "rejects empty and whitespace-only queries" do
+    expect { Ingreedy.parse("") }.to raise_error(Ingreedy::ParseFailed)
+    expect { Ingreedy.parse("   ") }.to raise_error(Ingreedy::ParseFailed)
+  end
+
   it "wraps Parslet exceptions in a custom exception" do
     expect do
       Ingreedy.parse("nonsense")
