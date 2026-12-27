@@ -12,6 +12,8 @@ module Ingreedy
   end
 
   def self.parse(query)
+    fail ParseFailed, "Expected an ingredient" if query.strip.empty?
+
     parser = Parser.new(query)
     parser.parse
   rescue Parslet::ParseFailed => e
